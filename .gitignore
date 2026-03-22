@@ -1,0 +1,92 @@
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.userprefs
+*.sln.docstates
+bin/
+obj/
+Debug/
+Release/
+*.dll
+*.exe
+*.pdb
+*.VisualState.xml
+TestResults/
+.coverage
+*.trx
+PublishProfiles/
+
+# Android Studio
+.idea/
+.gradle/
+local.properties
+*.iml
+build/
+gradle/
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+
+# VSCode
+.vscode/
+*.code-workspace
+.history/
+
+# GitHub Copilot
+.copilot/
+.copilot-session/
+.copilot-cache/
+
+# Claude AI
+.claude/
+.claude-session/
+claude-artifact-*
+.ai-artifacts/
+
+# General AI Agents
+.ai-cache/
+.agent-state/
+*.ai-log
+
+# Dependency directories
+packages/
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*~
+.swp
+.swo
+
+# Arduino IDE
+.elf
+.hex
+
+# .NET specific
+.nuget/
+packages/
+*.nuspec
+nuget.config
+
+# Build results
+artifacts/
+output/
+dist/
+
+# User-specific files
+appsettings.local.json
+secrets.json
+.env
+.env.local
