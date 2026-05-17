@@ -1,70 +1,138 @@
-﻿<?xml version="1.0" encoding="utf-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="Carrinho.MainPage"
              Title="Controle do Carrinho">
 
-    <VerticalStackLayout Padding="15" Spacing="15">
-        
-        <!-- Título -->
-        <Label
-            Text="Controle do Carrinho Arduino"
-            FontSize="24"
-            FontAttributes="Bold"
-            HorizontalTextAlignment="Center" />
+    <ScrollView>
+        <VerticalStackLayout Padding="15" Spacing="15">
 
-        <!-- Instruções -->
-        <Frame BorderColor="#512BD4" CornerRadius="10" Padding="15" HasShadow="True">
-            <VerticalStackLayout Spacing="8">
-                <Label Text="Instruções:" FontAttributes="Bold" />
-                <Label Text="W = Frente | A = Esquerda | S = Ré" FontSize="12" />
-                <Label Text="D = Direita | X = Parar" FontSize="12" />
-                <Label Text="K = Testar Conexão" FontSize="12" />
+            <!-- Título -->
+            <Label
+                Text="Controle do Carrinho Arduino"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <!-- Layout Desktop (Windows/Default) -->
+            <VerticalStackLayout Spacing="10"
+                                 IsVisible="{OnPlatform Default=True, Android=False}">
+
+                <!-- Instruções -->
+                <Frame BorderColor="#512BD4" CornerRadius="10" Padding="15" HasShadow="True">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Instruções:" FontAttributes="Bold" />
+                        <Label Text="W = Frente | A = Esquerda | S = Ré" FontSize="12" />
+                        <Label Text="D = Direita | X = Parar" FontSize="12" />
+                        <Label Text="K = Testar Conexão" FontSize="12" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Grid ColumnDefinitions="*, *, *" RowDefinitions="*, *, *" ColumnSpacing="5" RowSpacing="5">
+                    <Button Grid.Column="1" Grid.Row="0" Text="↑ Frente"   Clicked="OnBtnFrente"    BackgroundColor="#512BD4" />
+                    <Button Grid.Column="0" Grid.Row="1" Text="← Esquerda" Clicked="OnBtnEsquerda"  BackgroundColor="#512BD4" />
+                    <Button Grid.Column="1" Grid.Row="1" Text="⏹ Parar"    Clicked="OnBtnParar"     BackgroundColor="#FF6B6B" />
+                    <Button Grid.Column="2" Grid.Row="1" Text="Direita →"  Clicked="OnBtnDireita"   BackgroundColor="#512BD4" />
+                    <Button Grid.Column="1" Grid.Row="2" Text="↓ Ré"       Clicked="OnBtnRe"        BackgroundColor="#512BD4" />
+                </Grid>
+
+                <Button Text="🔌 Testar Conexão" Clicked="OnBtnTestar" BackgroundColor="#51C0A0" Margin="0,10,0,0" />
+
             </VerticalStackLayout>
-        </Frame>
 
-        <!-- Controles Visuais -->
-        <StackLayout Orientation="Vertical" Spacing="10">
-            <Grid ColumnDefinitions="*, *, *" RowDefinitions="*, *, *" ColumnSpacing="5" RowSpacing="5">
-                <!-- Seta para Frente -->
-                <Button Grid.Column="1" Grid.Row="0" Text="↑ Frente" Clicked="OnBtnFrente" BackgroundColor="#512BD4" />
-                
-                <!-- Esquerda -->
-                <Button Grid.Column="0" Grid.Row="1" Text="← Esquerda" Clicked="OnBtnEsquerda" BackgroundColor="#512BD4" />
-                
-                <!-- Parar (Centro) -->
-                <Button Grid.Column="1" Grid.Row="1" Text="⏹ Parar" Clicked="OnBtnParar" BackgroundColor="#FF6B6B" />
-                
-                <!-- Direita -->
-                <Button Grid.Column="2" Grid.Row="1" Text="Direita →" Clicked="OnBtnDireita" BackgroundColor="#512BD4" />
-                
-                <!-- Seta para Trás -->
-                <Button Grid.Column="1" Grid.Row="2" Text="↓ Ré" Clicked="OnBtnRe" BackgroundColor="#512BD4" />
-            </Grid>
+            <!-- Layout Android (retrato, toque) -->
+            <VerticalStackLayout Spacing="20"
+                                 IsVisible="{OnPlatform Default=False, Android=True}">
 
-            <!-- Botão de Teste -->
-            <Button Text="🔌 Testar Conexão" Clicked="OnBtnTestar" BackgroundColor="#51C0A0" Margin="0,10,0,0" />
-        </StackLayout>
+                <!-- D-pad -->
+                <Grid ColumnDefinitions="*, *, *"
+                      RowDefinitions="100, 100, 100"
+                      ColumnSpacing="8" RowSpacing="8"
+                      HorizontalOptions="Center"
+                      WidthRequest="300">
 
-        <!-- Log de Movimentos -->
-        <Label Text="Log de Movimentos:" FontAttributes="Bold" />
-        <CollectionView x:Name="LogMovimentos" 
-                        SelectionMode="None"
-                        ItemsSource="{Binding LogMovimentos}"
-                        HeightRequest="200">
-            <CollectionView.ItemTemplate>
-                <DataTemplate>
-                    <Label Text="{Binding .}" 
-                           Padding="10" 
-                           FontSize="12"
-                           LineBreakMode="WordWrap" />
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+                    <!-- Frente -->
+                    <Button Grid.Column="1" Grid.Row="0"
+                            Text="↑"
+                            FontSize="36"
+                            BackgroundColor="#512BD4"
+                            CornerRadius="16"
+                            CommandParameter="W"
+                            Pressed="OnBtnDirecaoPressed"
+                            Released="OnBtnDirecaoReleased" />
 
-        <!-- Botão Limpar Log -->
-        <Button Text="Limpar Log" Clicked="OnBtnLimpar" BackgroundColor="#9C9C9C" />
+                    <!-- Esquerda -->
+                    <Button Grid.Column="0" Grid.Row="1"
+                            Text="←"
+                            FontSize="36"
+                            BackgroundColor="#512BD4"
+                            CornerRadius="16"
+                            CommandParameter="A"
+                            Pressed="OnBtnDirecaoPressed"
+                            Released="OnBtnDirecaoReleased" />
 
-    </VerticalStackLayout>
+                    <!-- Parar (centro) -->
+                    <Button Grid.Column="1" Grid.Row="1"
+                            Text="⏹"
+                            FontSize="32"
+                            BackgroundColor="#FF6B6B"
+                            CornerRadius="16"
+                            Clicked="OnBtnParar" />
+
+                    <!-- Direita -->
+                    <Button Grid.Column="2" Grid.Row="1"
+                            Text="→"
+                            FontSize="36"
+                            BackgroundColor="#512BD4"
+                            CornerRadius="16"
+                            CommandParameter="D"
+                            Pressed="OnBtnDirecaoPressed"
+                            Released="OnBtnDirecaoReleased" />
+
+                    <!-- Ré -->
+                    <Button Grid.Column="1" Grid.Row="2"
+                            Text="↓"
+                            FontSize="36"
+                            BackgroundColor="#512BD4"
+                            CornerRadius="16"
+                            CommandParameter="S"
+                            Pressed="OnBtnDirecaoPressed"
+                            Released="OnBtnDirecaoReleased" />
+
+                </Grid>
+
+                <!-- Botão redondo Testar Conexão -->
+                <Button Text="⚡"
+                        FontSize="28"
+                        BackgroundColor="#51C0A0"
+                        CornerRadius="40"
+                        WidthRequest="80"
+                        HeightRequest="80"
+                        HorizontalOptions="Center"
+                        Clicked="OnBtnTestar" />
+
+            </VerticalStackLayout>
+
+            <!-- Log de Movimentos (compartilhado) -->
+            <Label Text="Log de Movimentos:" FontAttributes="Bold" />
+            <CollectionView x:Name="LogMovimentos"
+                            SelectionMode="None"
+                            ItemsSource="{Binding LogMovimentos}"
+                            HeightRequest="200">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}"
+                               Padding="10"
+                               FontSize="12"
+                               LineBreakMode="WordWrap" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Botão Limpar Log -->
+            <Button Text="Limpar Log" Clicked="OnBtnLimpar" BackgroundColor="#9C9C9C" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 
 </ContentPage>

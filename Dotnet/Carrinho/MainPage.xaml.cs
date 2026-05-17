@@ -1,4 +1,4 @@
-﻿using Carrinho.ViewModels;
+using Carrinho.ViewModels;
 
 namespace Carrinho
 {
@@ -9,8 +9,6 @@ namespace Carrinho
         public MainPage()
         {
             InitializeComponent();
-            
-            // Obtém o ViewModel do DI
             _viewModel = IPlatformApplication.Current!.Services.GetRequiredService<ControleViewModel>();
             BindingContext = _viewModel;
         }
@@ -18,11 +16,10 @@ namespace Carrinho
         protected override void OnAppearing()
         {
             base.OnAppearing();
-            // Ativa o recebimento de eventos de teclado
             this.Focus();
         }
 
-        // Métodos para os botões visuais
+        // Handlers desktop (click com delay simulado)
         private async void OnBtnFrente(object sender, EventArgs e)
         {
             _viewModel.OnKeyDown("W");
@@ -66,6 +63,19 @@ namespace Carrinho
         private void OnBtnLimpar(object sender, EventArgs e)
         {
             _viewModel.Limpar();
+        }
+
+        // Handlers Android: press inicia movimento, release para
+        private void OnBtnDirecaoPressed(object sender, EventArgs e)
+        {
+            if (sender is Button btn && btn.CommandParameter is string tecla)
+                _viewModel.OnKeyDown(tecla);
+        }
+
+        private void OnBtnDirecaoReleased(object sender, EventArgs e)
+        {
+            if (sender is Button btn && btn.CommandParameter is string tecla)
+                _viewModel.OnKeyUp(tecla);
         }
     }
 }
