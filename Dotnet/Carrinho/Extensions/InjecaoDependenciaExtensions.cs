@@ -2,7 +2,7 @@ using Carrinho.Core.Interfaces;
 using Carrinho.Core.Servicos;
 using Carrinho.ViewModels;
 
-#if WINDOWS
+#if WINDOWS || ANDROID
 using Carrinho.Servicos;
 #endif
 
@@ -15,7 +15,7 @@ public static class InjecaoDependenciaExtensions
 #if WINDOWS
         services.AddSingleton<IServicoBluetooth>(sp => new ServicoBluetooothWindows("COM3"));
 #elif ANDROID
-        // services.AddSingleton<IServicoBluetooth, ServicoBluetoothAndroid>();
+        services.AddSingleton<IServicoBluetooth, ServicoBluetoothAndroid>();
 #endif
         return services;
     }
