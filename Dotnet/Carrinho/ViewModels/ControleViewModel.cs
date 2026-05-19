@@ -25,6 +25,20 @@ public class ControleViewModel
         };
     }
 
+    public async Task ConectarAsync(string nomeDispositivo)
+    {
+        try
+        {
+            AdicionarLogMovimento($"Conectando em '{nomeDispositivo}'...");
+            await _servicoControle.ConectarAsync(nomeDispositivo);
+            AdicionarLogMovimento($"Conectado em '{nomeDispositivo}' ✓");
+        }
+        catch (Exception ex)
+        {
+            AdicionarLogMovimento($"Erro ao conectar: {ex.Message}");
+        }
+    }
+
     public async void OnKeyDown(string tecla)
     {
         if (!_teclasPrecionadas.ContainsKey(tecla.ToUpper()))

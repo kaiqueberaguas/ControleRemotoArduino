@@ -12,6 +12,11 @@ public class ServicoControleCarrinho : IServicoControleCarrinho
         _servicoBluetooth = servicoBluetooth ?? throw new ArgumentNullException(nameof(servicoBluetooth));
     }
 
+    public async Task ConectarAsync(string nomeDispositivo)
+    {
+        await _servicoBluetooth.ConectarAsync(nomeDispositivo);
+    }
+
     public async Task MoverFrenteAsync()
     {
         await EnviarComandoAsync(ComandoCarrinho.Frente);

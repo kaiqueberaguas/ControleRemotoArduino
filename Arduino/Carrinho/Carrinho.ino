@@ -15,6 +15,8 @@ SoftwareSerial SerialBluetooth(10, 11);
 
 // Variáveis de Estado para o LED (Pino 13)
 const int pinoLedConfirmacao = 13;
+unsigned long tempoInicioLed = 0;
+bool ledAtivo = false;
 
 void setup() {
   // Configuração dos Pinos dos Motores
@@ -37,7 +39,11 @@ void setup() {
 }
 
 void loop() {
-  // Verifica se há dados no Bluetooth
+  if (ledAtivo && millis() - tempoInicioLed >= 2000) {
+    digitalWrite(pinoLedConfirmacao, LOW);
+    ledAtivo = false;
+  }
+
   if (SerialBluetooth.available()) {
     char comando = SerialBluetooth.read();
     processarComando(comando);
@@ -96,14 +102,11 @@ void pararCarrinho() {
 void iniciarTesteLed() {
   digitalWrite(pinoLedConfirmacao, HIGH);
   enviarRespostaBluetooth('K');
-  
-  // ATENÇÃO: O delay trava a leitura do Bluetooth. 
-  // Se você mandar um 'X' para parar o carrinho nesses 2 segundos, ele vai ignorar.
-  delay(2000); 
-  
-  digitalWrite(pinoLedConfirmacao, LOW);
+  tempoInicioLed = millis();
+  ledAtivo = true;
 }
 
 void enviarRespostaBluetooth(char resposta) {
-  SerialBluetooth.write(resposta);
+  SerialBluetooth.print(resposta);
+  SerialBluetooth.print('\n');
 }

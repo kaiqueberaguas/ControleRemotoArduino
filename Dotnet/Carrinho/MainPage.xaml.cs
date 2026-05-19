@@ -65,6 +65,15 @@ namespace Carrinho
             _viewModel.Limpar();
         }
 
+        private async void OnBtnConectar(object sender, EventArgs e)
+        {
+            var nome = EntryNomeDispositivo.Text?.Trim();
+            if (string.IsNullOrEmpty(nome))
+                return;
+
+            await _viewModel.ConectarAsync(nome);
+        }
+
         // Handlers Android: press inicia movimento, release para
         private void OnBtnDirecaoPressed(object sender, EventArgs e)
         {

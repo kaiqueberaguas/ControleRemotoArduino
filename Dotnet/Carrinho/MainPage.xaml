@@ -44,6 +44,19 @@
             <VerticalStackLayout Spacing="20"
                                  IsVisible="{OnPlatform Default=False, Android=True}">
 
+                <!-- Conexão Bluetooth -->
+                <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Entry x:Name="EntryNomeDispositivo"
+                           Placeholder="Nome do dispositivo (ex: HC-05)"
+                           Text="HC-05"
+                           WidthRequest="220"
+                           VerticalOptions="Center" />
+                    <Button Text="Conectar"
+                            BackgroundColor="#2196F3"
+                            Clicked="OnBtnConectar"
+                            VerticalOptions="Center" />
+                </HorizontalStackLayout>
+
                 <!-- D-pad -->
                 <Grid ColumnDefinitions="*, *, *"
                       RowDefinitions="100, 100, 100"

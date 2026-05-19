@@ -88,6 +88,7 @@ public class ServicoBluetoothAndroid : IServicoBluetooth, IAsyncDisposable
         {
             var bytes = Encoding.ASCII.GetBytes(comando);
             await _outputStream.WriteAsync(bytes);
+            await _outputStream.FlushAsync();
         }
         catch (Exception ex)
         {
